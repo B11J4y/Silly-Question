@@ -20,11 +20,12 @@ jobs:
           node-version: 24
       - name: Put files into folders
         run: |
-          mkdir -p src public/photos
+          mkdir -p src public/photos public/cats
           for f in main.tsx App.tsx Celebration.tsx config.ts index.css; do
             if [ -f "$f" ]; then mv "$f" src/; fi
           done
-          find . -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -exec cp {} public/photos/ \;
+          find . -maxdepth 1 -type f \( -iname 'cat*.jpg' -o -iname 'cat*.jpeg' -o -iname 'cat*.png' -o -iname 'cat*.webp' \) -exec cp {} public/cats/ \;
+          find . -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname 'cat*.png' -o -iname '*.webp' \) ! -iname 'cat*' -exec cp {} public/photos/ \;
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v6
