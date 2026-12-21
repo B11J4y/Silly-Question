@@ -14,8 +14,8 @@ có muốn làm người yeu
 cụa Bi bếu hong?`,
   yesLabel: "Dạ cóa",
   noLabel: "Dell :)(",
-  helperText: "Em thử ấn từ chối toi xem",
-  attemptsLabel: "Số lần tui bị ẻm từ: ",
+  helperText: "Em thử từ chối toi xem",
+  attemptsLabel: "Số lần tui bị ẻm từ chối: ",
 
   // One reaction per "No" press, top to bottom. The last one repeats.
   cats: [
